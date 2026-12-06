@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INNORA · 開課玩家｜火箭課 AI 實戰營（每堂 2 小時）</title>
+  <meta name="description" content="大牌 AI 老師親自授課的火箭課，每堂 2 小時、可選 1/5/15/30 堂。為國小國中生、高中生、大學生與家長量身打造的專屬學習與無痛報名路線。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-persona="highschool">
+  <!-- Ambient Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Top 3-Day Urgency Countdown Bar -->
+  <div class="promo-countdown-bar" id="promoCountdownBar" role="region" aria-label="限時三天額外優惠倒數">
+    <div class="container promo-bar-inner">
+      <div class="promo-message" id="promoMessage">
+        <span class="promo-fire">🔥 限時 3 天加碼</span>
+        <span>除了「買越多單堂越便宜」，結帳再享 <strong>額外 9 折（再省 10%）</strong>！時間一到優惠立即歸零：</span>
+      </div>
+      <div class="promo-timer-wrap">
+        <div class="countdown-boxes" id="countdownBoxes" aria-live="off">
+          <div class="cd-unit"><span id="cdDays">02</span><small>天</small></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit"><span id="cdHours">23</span><small>時</small></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit"><span id="cdMinutes">59</span><small>分</small></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit"><span id="cdSeconds">59</span><small>秒</small></div>
+        </div>
+        <a href="#checkout" class="promo-cta-link" id="promoCtaLink">搶限時折上折 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation & Audience Switcher -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="INNORA 開課玩家首頁">
+        <span class="brand-badge">INNORA</span>
+        <span class="brand-name">開課玩家 <small>火箭課</small></span>
+      </a>
+
+      <nav class="persona-switcher" aria-label="選擇觀看版本">
+        <button type="button" class="persona-tab" data-target="kids">
+          <span class="tab-emoji" aria-hidden="true">🚀</span>
+          <span class="tab-label">國小／國中生</span>
+        </button>
+        <button type="button" class="persona-tab is-active" data-target="highschool">
+          <span class="tab-emoji" aria-hidden="true">⚡</span>
+          <span class="tab-label">高中生</span>
+        </button>
+        <button type="button" class="persona-tab" data-target="college">
+          <span class="tab-emoji" aria-hidden="true">💻</span>
+          <span class="tab-label">大學生</span>
+        </button>
+        <button type="button" class="persona-tab" data-target="parents">
+          <span class="tab-emoji" aria-hidden="true">🛡️</span>
+          <span class="tab-label">爸媽看的版本</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="copyPersonaLinkBtn" class="btn btn-ghost btn-sm" title="複製目前受眾版本的專屬連結">
+          複製此版本連結
+        </button>
+        <a href="#checkout" class="btn btn-convert btn-sm" id="headerCta">立即報名</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Context Banner showing why this version exists -->
+  <div class="audience-context-bar" id="top">
+    <div class="container context-bar-inner">
+      <div class="context-pill" id="contextBadge">目前檢視：高中生視角</div>
+      <p class="context-desc" id="contextStrategy"></p>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow" id="heroEyebrow">6 小時實戰火箭課 × 大牌 AI 老師親授</div>
+          <h1 class="hero-title" id="heroTitle"></h1>
+          <p class="hero-subtitle" id="heroSubtitle"></p>
+
+          <div class="hero-highlights" id="heroHighlights"></div>
+
+          <div class="hero-cta-group">
+            <a href="#checkout" class="btn btn-convert btn-lg" id="heroPrimaryCta"></a>
+            <button type="button" class="btn btn-secondary btn-lg" id="heroSecondaryCta"></button>
+          </div>
+
+          <div class="hero-trust-note" id="heroTrustNote"></div>
+        </div>
+
+        <!-- Interactive Value Preview Card -->
+        <aside class="hero-card glass-card" aria-label="課程速覽卡片">
+          <div class="card-top-row">
+            <span class="card-tag" id="cardTag"></span>
+            <span class="card-duration">每堂 2 小時｜可買 1・5・15・30 堂</span>
+          </div>
+          <h2 class="card-title" id="cardTitle"></h2>
+          <p class="card-outcome" id="cardOutcome"></p>
+
+          <div class="card-deliverables">
+            <div class="deliverables-label">依堂數彈性累積，每階段都帶走實戰成果：</div>
+            <ul class="deliverables-list" id="cardDeliverables"></ul>
+          </div>
+
+          <div class="card-price-strip">
+            <div>
+              <div class="price-label" id="cardPriceLabel">堂數越多越優惠（單堂 2 小時）</div>
+              <div class="price-value">
+                <span class="price-current" id="cardPriceCurrent">NT$ 750<small> / 堂起</small></span>
+                <span class="price-original" id="cardPriceOriginal">單堂原價 NT$ 1,200</span>
+              </div>
+            </div>
+            <div class="price-badge" id="cardPriceBadge">1 / 5 / 15 / 30 堂自由選</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Funnel Step 1 & 2: Where they see it + Why sign up -->
+    <section class="section section-alt" id="funnel-route">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">量身打造的招生轉換路線</span>
+          <h2 class="section-title" id="routeTitle">從「滑到廣告」到「完成報名」的 3 步驟</h2>
+          <p class="section-subtitle" id="routeSubtitle"></p>
+        </div>
+
+        <div class="route-grid" id="routeSteps"></div>
+      </div>
+    </section>
+
+    <!-- Student Project Showcase (Previous Alumni Results) -->
+    <section class="section" id="showcase">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" id="showcaseKicker">真實成品見證 · 看得到的學習成果</span>
+          <h2 class="section-title" id="showcaseTitle"></h2>
+          <p class="section-subtitle" id="showcaseSubtitle"></p>
+        </div>
+
+        <div class="showcase-grid" id="showcaseCards"></div>
+      </div>
+    </section>
+
+    <!-- High School Portfolio Finished Preview (Dynamic Section) -->
+    <section class="section section-alt" id="portfolio-preview" hidden>
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">108 課綱審查委員視角</span>
+          <h2 class="section-title" id="portfolioSectionTitle">高中生「學習歷程檔案」做完長這樣！</h2>
+          <p class="section-subtitle" id="portfolioSectionSubtitle"></p>
+        </div>
+
+        <div class="portfolio-sheet glass-card" id="portfolioSheet"></div>
+      </div>
+    </section>
+
+    <!-- Progression Roadmap & Why AI Matters Long-Term -->
+    <section class="section section-alt" id="roadmap">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">INNORA AI 成長分級體系（國小國中 → 高中 → 大學）</span>
+          <h2 class="section-title" id="roadmapTitle"></h2>
+          <p class="section-subtitle" id="roadmapSubtitle"></p>
+        </div>
+
+        <div class="why-ai-grid" id="whyAiCards"></div>
+
+        <div class="tier-grid" id="tierCards"></div>
+      </div>
+    </section>
+
+    <!-- Curriculum / What You Learn -->
+    <section class="section" id="curriculum">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker" id="curriculumKicker">6 小時課程藍圖</span>
+          <h2 class="section-title" id="curriculumTitle"></h2>
+          <p class="section-subtitle" id="curriculumSubtitle"></p>
+        </div>
+
+        <div class="curriculum-grid" id="curriculumModules"></div>
+      </div>
+    </section>
+
+    <!-- Free Trial Hook Banner -->
+    <section class="section section-alt hook-section" id="free-trial">
+      <div class="container">
+        <div class="hook-box glass-card">
+          <div class="hook-copy">
+            <span class="hook-badge" id="hookBadge">免費先行體驗 · 降低決策壓力</span>
+            <h2 class="hook-title" id="hookTitle"></h2>
+            <p class="hook-desc" id="hookDesc"></p>
+            <ul class="hook-bullets" id="hookBullets"></ul>
+          </div>
+          <form class="hook-form" id="hookForm">
+            <div class="form-title" id="hookFormTitle">立即領取體驗名額與資源包</div>
+            <div class="form-group">
+              <label for="hookName" id="hookNameLabel">你的稱呼</label>
+              <input type="text" id="hookName" required placeholder="例如：陳小明" />
+            </div>
+            <div class="form-group">
+              <label for="hookContact" id="hookContactLabel">Email 或 LINE ID（寄送體驗連結用）</label>
+              <input type="text" id="hookContact" required placeholder="name@example.com 或 @lineid" />
+            </div>
+            <button type="submit" class="btn btn-convert btn-block" id="hookSubmitBtn">免費領取體驗資格</button>
+            <p class="form-footnote" id="hookFootnote">免綁定信用卡，隨時可取消訂閱。</p>
+            <div class="form-success" id="hookSuccess" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Instructor & Proof Section -->
+    <section class="section" id="instructors">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">師資與成果保證</span>
+          <h2 class="section-title" id="proofTitle"></h2>
+          <p class="section-subtitle" id="proofSubtitle"></p>
+        </div>
+
+        <div class="proof-grid" id="proofCards"></div>
+      </div>
+    </section>
+
+    <!-- Checkout / Payment Section -->
+    <section class="section section-alt" id="checkout">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">高轉換色彩心理學 × 無痛結帳設計</span>
+          <h2 class="section-title" id="checkoutTitle"></h2>
+          <p class="section-subtitle" id="checkoutSubtitle"></p>
+        </div>
+
+        <!-- Subtle CRO Color Psychology Banner -->
+        <div class="cro-color-bar">
+          <span class="cro-chip cro-blue">🔵 信任藍：SSL 加密與師資保障降焦慮</span>
+          <span class="cro-chip cro-green">🟢 安心綠：現省金額與 7 天無條件退費</span>
+          <span class="cro-chip cro-orange">🟠 行動橘：高對比結帳按鈕提升點擊轉換</span>
+        </div>
+
+        <div class="checkout-layout">
+          <!-- Left: Credits + Learning Mode + Payment Method -->
+          <div class="checkout-panel glass-card">
+            <div class="panel-block">
+              <h3 class="panel-heading">1. 選擇購買堂數（每堂 2 小時・買越多單價越便宜）</h3>
+              <div class="credit-grid" id="creditOptions"></div>
+            </div>
+
+            <div class="panel-block">
+              <h3 class="panel-heading">2. 選擇上課模式（含親子共學與同學揪團）</h3>
+              <div class="plan-options" id="planOptions"></div>
+            </div>
+
+            <div class="panel-block">
+              <h3 class="panel-heading">3. 選擇最適合的付款方式</h3>
+              <div class="payment-methods" id="paymentMethods"></div>
+            </div>
+          </div>
+
+          <!-- Right: Dynamic Checkout Action Box -->
+          <div class="checkout-summary glass-card checkout-trust-frame">
+            <div class="summary-header">
+              <span class="summary-tag" id="summaryPersonaTag"></span>
+              <span class="safe-pill" id="summarySavingsPill">已享早鳥安心保障</span>
+              <h3>訂單摘要</h3>
+            </div>
+
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>課程規格</span>
+                <span id="summaryCreditLabel">5 堂實戰包（共 10 小時）</span>
+              </div>
+              <div class="summary-row">
+                <span>上課模式</span>
+                <span id="summaryPlanLabel">單人實戰上課</span>
+              </div>
+              <div class="summary-row">
+                <span>多堂階梯優惠</span>
+                <span id="summaryTierSave" class="save-highlight">已套用多堂折扣</span>
+              </div>
+              <div class="summary-row" id="summaryFlashRow">
+                <span>🔥 3 天限時加碼（再 9 折）</span>
+                <span id="summaryFlashSave" class="flash-highlight">-NT$ 500</span>
+              </div>
+              <div class="summary-row">
+                <span>換算平均單價</span>
+                <span id="summaryUnitPrice">NT$ 900 / 堂（每小時 $450）</span>
+              </div>
+              <div class="summary-row">
+                <span>付款方式</span>
+                <span id="summaryMethodLabel">請爸媽幫忙付款</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-row summary-total">
+                <span>應付總金額</span>
+                <span id="summaryTotal">NT$ 5,000</span>
+              </div>
+              <div class="summary-installment" id="summaryInstallment"></div>
+            </div>
+
+            <!-- Dynamic Interactive Area -->
+            <div class="dynamic-pay-area" id="dynamicPayArea"></div>
+
+            <div class="guarantee-strip" id="checkoutGuarantee">
+              🛡️ SSL 安全加密・堂數 2 年內有效可跨階使用・7 天無條件退費保障・含正式結業證書
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section" id="faq">
+      <div class="container container-narrow">
+        <div class="section-head">
+          <span class="section-kicker">常見問題</span>
+          <h2 class="section-title" id="faqTitle"></h2>
+        </div>
+        <div class="faq-list" id="faqList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">INNORA · 開課玩家（火箭課）</div>
+        <p class="footer-note">針對國小國中生、高中生、大學生與家長設計的差異化招生、分級進修與無痛結帳網站。</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-switch" data-target="kids">國小／國中版</button>
+        <button type="button" class="footer-switch" data-target="highschool">高中生版</button>
+        <button type="button" class="footer-switch" data-target="college">大學生版</button>
+        <button type="button" class="footer-switch" data-target="parents">爸媽版</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
